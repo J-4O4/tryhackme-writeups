@@ -38,7 +38,7 @@ To do this, right click and click on `View Page Source`
 
 You will see HTML code! Basically the structure of a web page. Look at the end of the source, you can see some JavaScript files being loaded
 
-![loaded JS](/Easy_rooms/The-Unwinnable-Game(AoC_2026)/Screenshots/04_loaded-js.png)
+![loaded JS](/Easy_rooms/The-Unwinnable-Game(AoC_2026)/Screenshots/04_loaded-scripts.png)
 
 JavaScript (`.js`) makes a website function client sided. We are interested in the `game.js` file, as it's likely to explain how the game works
 
