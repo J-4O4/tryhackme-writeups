@@ -1,6 +1,6 @@
 # SQ3: Doctors Orders Write-up
 
-![Picture of the room](/Medium_rooms/Template/Screenshots/00_Room.png)
+![Picture of the room](/Medium_rooms/Doctors-Orders(AoC_2026)/Screenshots/00_Room.png)
 > Link to the room: [SQ3: Doctors Orders](https://tryhackme.com/room/sq3-doctors-orders-4dtbmvsp)
 
 Another Advent of Cyber Side quest just dropped. I'm pretty busy currently, but I'll still want to get out this write-up. Im afraid this write-up wont turn out as detailed as I tend to write them
@@ -13,20 +13,20 @@ In this room, we are going to perform OSINT to figure out who is targeting the `
 
 There is a website hosted on port `8080`
 
-![Picture of CypherCreek](/Medium_rooms/Template/Screenshots/01_CypherCreek-site.png)
+![Picture of CypherCreek](/Medium_rooms/Doctors-Orders(AoC_2026)/Screenshots/01_CypherCreek-site.png)
 
 This page looks like an old internet forum from 2008.
 I clicked around through the page and found a section that listed every existing user
 
-![Picture of Users](/Medium_rooms/Template/Screenshots/02_Exitisting-users.png)
+![Picture of Users](/Medium_rooms/Doctors-Orders(AoC_2026)/Screenshots/02_Exitisting-users.png)
 
 I checked each user and what they posted, I found the following conversation about password managers, and an interesting comment from a user called `F1r3wall_Phil`
 
-![Picture of Conversation](/Medium_rooms/Template/Screenshots/03_Password-convo.png)
+![Picture of Conversation](/Medium_rooms/Doctors-Orders(AoC_2026)/Screenshots/03_Password-convo.png)
 
 This could be an indicator on how to crack a password for one of the users on that post, as Phil himself mentioned he did during a tech demo. For now, I am asuming `RidgeRunner_84` is the one that targeted the clinic, as his whole profile looks really suspicious. 
 
-![Picture of Conversation](/Medium_rooms/Template/Screenshots/04_RidgeRunner_84.png)
+![Picture of Conversation](/Medium_rooms/Doctors-Orders(AoC_2026)/Screenshots/04_RidgeRunner_84.png)
 
 Phil told us how he got a password for a user on this site. RidgeRunner is the only one that names a favorite word - a favorite dessert. I can't share the word, so please follow these instructions
 
@@ -55,12 +55,12 @@ hydra -l RidgeRunner_84 -P mangled_words.txt TARGET -s 8080 -f \http-post-form "
 ```
 > The error message at the end was used, as that's the error that appears when a login is invalid
 
-![Pass found](/Medium_rooms/Template/Screenshots/05_Password-found.png)
+![Pass found](/Medium_rooms/Doctors-Orders(AoC_2026)/Screenshots/05_Password-found.png)
 > Sadly, that took me A LOT of time, as I was running a wordlist with only 2026 and 2004. Some friendly fella gave me the hint to try potential birth years as well :)
 
 Now once we logged in to PeakBook, a facebook rip off, and check our profile, we can see that we are logged in as a user called  `Ben Dit`. We have 3 ongoing messages, one with the Doctor. Looking at the history, we can notice that Ben Dit is kind of blackmailing the doctor
 
-![Pass found](/Medium_rooms/Template/Screenshots/06_Blackmailing.png)
+![Pass found](/Medium_rooms/Doctors-Orders(AoC_2026)/Screenshots/06_Blackmailing.png)
 
 From there on, I went on a long research about whatever RadiantView is, and what AE titles even are. I wont go into detail, please again, check the **References** section of the write-up about `dicom`.
 
@@ -76,7 +76,7 @@ We connect to the service with
 echoscu -v -aet HAYWRD_XR1 -aec <called AE> IP 11112
 ```
 
-![AE testing](/Medium_rooms/Template/Screenshots/07_testing-AE.png)
+![AE testing](/Medium_rooms/Doctors-Orders(AoC_2026)/Screenshots/07_testing-AE.png)
 
 Okay, the called AE is recognized. Now that we know we can reach the dicom service, we want to send a crafted `.dcm` package there, which will connect back to our listener. After a lot of looking around, I found this exploit
 
@@ -149,7 +149,7 @@ Now in the end, send the crafted malicious package to the dicom
 storescu -v -aet HAYWRD_XR1 -aec <called AE> IP 11112 inj.dcm
 ```
 
-![Reverse shell](/Medium_rooms/Template/Screenshots/08_rev-shell.png)
+![Reverse shell](/Medium_rooms/Doctors-Orders(AoC_2026)/Screenshots/08_rev-shell.png)
 
 ## Privilege escalation
 
