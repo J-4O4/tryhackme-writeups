@@ -120,7 +120,7 @@ index="dac_lab" EventID=1 Image="*rundll32.exe" OR Image="*regsvr32.exe"
 
 Weirdly, I found another command which is a clear indicator of compromise
 
-![Sigend Binary proxy](/Hard_rooms/DetectMare/Screenshots/03_identified-proxy.png)
+![Sigend Binary proxy](/Hard_rooms/DetectMare/Screenshots/03_Identified-proxy.png)
 
 This command was already mentioned in the **Initial access phase**, so we should keep in mind that this can also be exploited
 
